@@ -13,10 +13,19 @@ rules:
     - Symplify\PHPStanRules\Rules\Rector\PreferGenericTemplateOnSameUnionTypeRule
     - Symplify\PHPStanRules\Rules\Rector\NoScopeFetchBeforeCheapGuardRule
     - Symplify\PHPStanRules\Rules\Rector\NarrowReturnToUnionParamRule
+    - Symplify\PHPStanRules\Rules\Rector\NoCallArgsChangeWithoutFirstClassCallableGuardRule
     - Symplify\PHPStanRules\Rules\ForbiddenTraitRule
     - Symplify\PHPStanRules\Rules\ForbiddenSwitchRule
 
 services:
+    -
+        class: Symplify\PHPStanRules\Collector\Rector\CallArgsChangeCollector
+        tags: [phpstan.collector]
+
+    -
+        class: Symplify\PHPStanRules\Collector\Rector\FirstClassCallableGuardCollector
+        tags: [phpstan.collector]
+
     # $node->getAttribute($1) => Type|null by $1
     -
         class: Symplify\PHPStanRules\ReturnTypeExtension\NodeGetAttributeTypeExtension

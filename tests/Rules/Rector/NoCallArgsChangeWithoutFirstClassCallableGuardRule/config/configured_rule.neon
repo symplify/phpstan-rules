@@ -1,0 +1,10 @@
+rules:
+    - Symplify\PHPStanRules\Rules\Rector\NoCallArgsChangeWithoutFirstClassCallableGuardRule
+
+services:
+    -
+        class: Symplify\PHPStanRules\Collector\Rector\CallArgsChangeCollector
+        tags: [phpstan.collector]
+    -
+        class: Symplify\PHPStanRules\Collector\Rector\FirstClassCallableGuardCollector
+        tags: [phpstan.collector]
