@@ -39,11 +39,6 @@ final class ClassName
     /**
      * @var string
      */
-    public const NODE_TYPE_RESOLVER = 'Rector\NodeTypeResolver\NodeTypeResolver';
-
-    /**
-     * @var string
-     */
     public const MOCK_OBJECT_CLASS = 'PHPUnit\Framework\MockObject\MockObject';
 
     /**

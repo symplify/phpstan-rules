@@ -13,7 +13,6 @@ rules:
     - Symplify\PHPStanRules\Rules\Rector\PreferGenericTemplateOnSameUnionTypeRule
     - Symplify\PHPStanRules\Rules\Rector\NoScopeFetchBeforeCheapGuardRule
     - Symplify\PHPStanRules\Rules\Rector\NarrowReturnToUnionParamRule
-    - Symplify\PHPStanRules\Rules\Rector\NoDocblockAwareTypeCallRule
     - Symplify\PHPStanRules\Rules\Rector\NoCallArgsChangeWithoutFirstClassCallableGuardRule
     - Symplify\PHPStanRules\Rules\ForbiddenTraitRule
     - Symplify\PHPStanRules\Rules\ForbiddenSwitchRule
