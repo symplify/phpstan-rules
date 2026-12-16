@@ -1522,6 +1522,43 @@ $this->repository = $this->someRepository;
 
 <br>
 
+### NoForwardedClassTemplateRule
+
+Class template bound to a concrete class, that is only passed to a generic parent, should be removed. Use the class directly in `@extends` or `@implements` instead. Abstract classes and templates bound to an interface or abstract class are skipped.
+
+```yaml
+rules:
+    - Symplify\PHPStanRules\Rules\NoForwardedClassTemplateRule
+```
+
+```php
+/**
+ * @template TKey of array-key
+ * @template TElement of Asset
+ * @extends ElementQuery<TKey, TElement>
+ */
+class AssetQuery extends ElementQuery
+{
+}
+```
+
+:x:
+
+<br>
+
+```php
+/**
+ * @extends ElementQuery<array-key, Asset>
+ */
+class AssetQuery extends ElementQuery
+{
+}
+```
+
+:+1:
+
+<br>
+
 ### RequireArrayShapeReturnRule
 
 A method that returns a packed array of 2-3 values - all named (`array{name: type}`) or all positional (`array{0: type, 1: type}`) - should declare that shape in its `@return`, so the caller knows each key/index and its type.
