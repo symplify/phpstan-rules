@@ -1526,6 +1526,13 @@ $this->repository = $this->someRepository;
 
 Class template bound to a concrete class, that is only passed to a generic parent, should be removed. Use the class directly in `@extends` or `@implements` instead. Abstract classes and templates bound to an interface or abstract class are skipped.
 
+The template is also skipped, if it is used with various types:
+
+* a child class passes another type in `@extends`
+* it is used in a method `@param`
+* it is bound to a generic class
+* its default type differs from the bound
+
 ```yaml
 rules:
     - Symplify\PHPStanRules\Rules\NoForwardedClassTemplateRule
