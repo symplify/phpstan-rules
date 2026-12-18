@@ -21,6 +21,7 @@ final class SkipAllowedSetAttributesNode extends AbstractRector
         $node->setAttribute(AttributeKey::ORIGINAL_NODE, null);
         $node->setAttribute(AttributeKey::KIND, 1);
         $node->setAttribute(AttributeKey::NEWLINE_ON_FLUENT_CALL, true);
+        $node->setAttribute(AttributeKey::NEWLINED_PARAMS_PRINT, true);
 
         return null;
     }
