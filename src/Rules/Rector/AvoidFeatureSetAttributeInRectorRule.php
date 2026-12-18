@@ -38,6 +38,8 @@ final class AvoidFeatureSetAttributeInRectorRule implements Rule
         'wrapped_in_parentheses',
         'is_regular_pattern',
         'newlined_array_print',
+        'newlined_params_print',
+        'newline_on_fluent_call',
     ];
 
     public function getNodeType(): string
