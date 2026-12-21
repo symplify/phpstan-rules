@@ -35,7 +35,7 @@ final class PhpUpgradeDowngradeRegisteredInSetRuleTest extends RuleTestCase
         $errorMessage = sprintf(
             PhpUpgradeDowngradeRegisteredInSetRule::ERROR_MESSAGE,
             SomePhpFeatureRector::class,
-            'php80.php'
+            'php-version-based.php'
         );
         yield [__DIR__ . '/Fixture/Php80/SomePhpFeatureRector.php', [[$errorMessage, 10]]];
 
