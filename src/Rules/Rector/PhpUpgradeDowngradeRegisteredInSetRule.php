@@ -87,13 +87,8 @@ final class PhpUpgradeDowngradeRegisteredInSetRule implements Rule
             return $resolvedValue;
         }
 
-        // resolve by path, as SetList::PHP_* constants were removed
-        $configFilePath = dirname(SetList::CODE_QUALITY) . '/php' . $match['version'] . '.php';
-        if (! is_file($configFilePath)) {
-            return null;
-        }
-
-        return $configFilePath;
+        // per-version PHP sets are deprecated and empty, all upgrade rules live in one set
+        return SetList::PHP_VERSION_BASED_SET;
     }
 
     private function createErrorMessage(string $configFilePath, string $rectorClass): string
