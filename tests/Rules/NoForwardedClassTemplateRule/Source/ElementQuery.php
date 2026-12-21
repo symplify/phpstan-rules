@@ -10,4 +10,10 @@ namespace Symplify\PHPStanRules\Tests\Rules\NoForwardedClassTemplateRule\Source;
  */
 class ElementQuery
 {
+    /**
+     * @param TElement[] $elements
+     */
+    public function populate(array $elements): void
+    {
+    }
 }

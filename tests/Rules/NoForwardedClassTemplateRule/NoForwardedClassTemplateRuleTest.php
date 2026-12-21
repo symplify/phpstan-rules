@@ -6,9 +6,13 @@ namespace Symplify\PHPStanRules\Tests\Rules\NoForwardedClassTemplateRule;
 
 use Iterator;
 use Override;
+use PhpParser\Node;
+use PHPStan\Collectors\Collector;
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symplify\PHPStanRules\Collector\ForwardedClassTemplateCollector;
+use Symplify\PHPStanRules\Collector\ParentClassTemplateTypesCollector;
 use Symplify\PHPStanRules\Rules\NoForwardedClassTemplateRule;
 use Symplify\PHPStanRules\Tests\Rules\NoForwardedClassTemplateRule\Source\Asset;
 use Symplify\PHPStanRules\Tests\Rules\NoForwardedClassTemplateRule\Source\ElementProvider;
@@ -46,10 +50,38 @@ final class NoForwardedClassTemplateRuleTest extends RuleTestCase
             ]],
         ];
 
+        yield [
+            __DIR__ . '/Fixture/SameTypeInChildClass.php',
+            [[
+                sprintf(NoForwardedClassTemplateRule::ERROR_MESSAGE, 'TElement', ElementQuery::class, Asset::class, 'extends'),
+                14,
+            ]],
+        ];
+
+        yield [
+            __DIR__ . '/Fixture/TemplateInMethodReturn.php',
+            [[
+                sprintf(NoForwardedClassTemplateRule::ERROR_MESSAGE, 'TElement', ElementQuery::class, Asset::class, 'extends'),
+                14,
+            ]],
+        ];
+
+        yield [
+            __DIR__ . '/Fixture/InheritedMethodParameter.php',
+            [[
+                sprintf(NoForwardedClassTemplateRule::ERROR_MESSAGE, 'TElement', ElementQuery::class, Asset::class, 'extends'),
+                14,
+            ]],
+        ];
+
         yield [__DIR__ . '/Fixture/SkipAbstractClass.php', []];
         yield [__DIR__ . '/Fixture/SkipInterfaceBound.php', []];
         yield [__DIR__ . '/Fixture/SkipTypeInParent.php', []];
         yield [__DIR__ . '/Fixture/SkipOwnTemplate.php', []];
+        yield [__DIR__ . '/Fixture/SkipNarrowedByChildClass.php', []];
+        yield [__DIR__ . '/Fixture/SkipTemplateInMethodParameter.php', []];
+        yield [__DIR__ . '/Fixture/SkipGenericBound.php', []];
+        yield [__DIR__ . '/Fixture/SkipNarrowerDefault.php', []];
     }
 
     /**
@@ -64,5 +96,17 @@ final class NoForwardedClassTemplateRuleTest extends RuleTestCase
     protected function getRule(): Rule
     {
         return self::getContainer()->getByType(NoForwardedClassTemplateRule::class);
+    }
+
+    /**
+     * @return list<Collector<Node, mixed>>
+     */
+    #[Override]
+    protected function getCollectors(): array
+    {
+        return [
+            self::getContainer()->getByType(ForwardedClassTemplateCollector::class),
+            self::getContainer()->getByType(ParentClassTemplateTypesCollector::class),
+        ];
     }
 }
