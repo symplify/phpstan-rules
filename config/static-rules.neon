@@ -29,6 +29,8 @@ conditionalTags:
         phpstan.rules.rule: %symplify.static%
     Symplify\PHPStanRules\Rules\NoForwardedClassTemplateRule:
         phpstan.rules.rule: %symplify.static%
+    Symplify\PHPStanRules\Rules\NoAdjacentCodeCoverageIgnoreRule:
+        phpstan.rules.rule: %symplify.static%
 
     # explicit types
     Symplify\PHPStanRules\Rules\NullablePropertyGetterMustReturnNullableRule:
@@ -55,6 +57,7 @@ services:
     - Symplify\PHPStanRules\Rules\NoMissnamedDocTagRule
     - Symplify\PHPStanRules\Rules\RequireArrayShapeReturnRule
     - Symplify\PHPStanRules\Rules\NoForwardedClassTemplateRule
+    - Symplify\PHPStanRules\Rules\NoAdjacentCodeCoverageIgnoreRule
 
     # explicit types
     - Symplify\PHPStanRules\Rules\NullablePropertyGetterMustReturnNullableRule

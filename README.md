@@ -1421,6 +1421,39 @@ final class SomeClass
 
 <br>
 
+### NoAdjacentCodeCoverageIgnoreRule
+
+`@codeCoverageIgnoreEnd` followed right by `@codeCoverageIgnoreStart` is useless, remove both
+
+```yaml
+rules:
+    - Symplify\PHPStanRules\Rules\NoAdjacentCodeCoverageIgnoreRule
+```
+
+```php
+// @codeCoverageIgnoreStart
+$data[] = 'first';
+// @codeCoverageIgnoreEnd
+// @codeCoverageIgnoreStart
+$data[] = 'second';
+// @codeCoverageIgnoreEnd
+```
+
+:x:
+
+<br>
+
+```php
+// @codeCoverageIgnoreStart
+$data[] = 'first';
+$data[] = 'second';
+// @codeCoverageIgnoreEnd
+```
+
+:+1:
+
+<br>
+
 ### NoMissnamedDocTagRule
 
 Constant doc comment tag must be `@var`, not `@return` or other tags
