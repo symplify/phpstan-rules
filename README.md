@@ -1423,7 +1423,7 @@ final class SomeClass
 
 ### NoAdjacentCodeCoverageIgnoreRule
 
-`@codeCoverageIgnoreEnd` followed right by `@codeCoverageIgnoreStart` is useless, remove both
+`@codeCoverageIgnoreEnd` followed right by `@codeCoverageIgnoreStart` is useless, remove both. `@codeCoverageIgnoreEnd` without previous `@codeCoverageIgnoreStart` is reported too
 
 ```yaml
 rules:

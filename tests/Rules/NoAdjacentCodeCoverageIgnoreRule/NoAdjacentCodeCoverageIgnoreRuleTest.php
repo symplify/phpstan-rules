@@ -28,6 +28,7 @@ final class NoAdjacentCodeCoverageIgnoreRuleTest extends RuleTestCase
     public static function provideData(): Iterator
     {
         yield [__DIR__ . '/Fixture/AdjacentEndStart.php', [[NoAdjacentCodeCoverageIgnoreRule::ERROR_MESSAGE, 11]]];
+        yield [__DIR__ . '/Fixture/OrphanEnd.php', [[NoAdjacentCodeCoverageIgnoreRule::ORPHAN_END_ERROR_MESSAGE, 11]]];
         yield [__DIR__ . '/Fixture/SkipCodeBetween.php', []];
     }
 
